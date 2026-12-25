@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Planner data, sample content and pure rules live in `src/lib/planner.ts`, state in `src/hooks/use-planner.ts`; screens only render them. Why: the three prototype screens share one behaviour, and the AI roast later swaps in at one place (`pickRoast`).
+- Each prototype screen is its own route and scopes its look with a `.theme-*` class in `src/styles.css` that overrides the shared colour tokens. Why: screens keep using semantic tokens while looking different, and dropping a prototype is deleting one route and one class.
